@@ -7,6 +7,7 @@ import {
   ChartBarIncreasing,
   Globe,
   Handshake,
+  LayoutGrid,
   ShoppingBasketIcon,
   Store,
   Users,
@@ -18,11 +19,11 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { NavMain } from './nav-main';
 import { NavProjects } from './nav-projects';
 import { NavUser } from './nav-user';
-import { TeamSwitcher } from './team-switcher';
 
 // This is sample data.
 const data = {
@@ -188,10 +189,19 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { state, toggleSidebar } = useSidebar();
+  console.log('The state', state);
+
   return (
     <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+      <SidebarHeader className="p-4">
+        {state === 'collapsed' ? (
+          <span title="Admin Panel" onClick={() => toggleSidebar()}>
+            <LayoutGrid />
+          </span>
+        ) : (
+          <h1>Admin Dashboard</h1>
+        )}
       </SidebarHeader>
       <SidebarContent>
         <NavProjects projects={data.hotMenu} title="Quick Menu" />

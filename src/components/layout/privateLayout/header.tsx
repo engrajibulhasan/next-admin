@@ -21,6 +21,7 @@ export const LayoutHeader = () => {
                     </BreadcrumbItem>
                   </BreadcrumbList>
                 </Breadcrumb> */}
+        <h1 className="text-lg font-semibold">Home</h1>
       </div>
     </header>
   );
