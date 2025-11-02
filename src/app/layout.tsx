@@ -1,12 +1,12 @@
+import { RootLayoutContent } from '@/components/layout';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { RootLayoutContent } from '@/components/layout';
 
 import '../assets/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Fabign Dashboard',
-  description: 'Admin dashboard for Fabign application',
+  title: 'RMS Admin ',
+  description: 'RMS Admin Panel',
 };
 
 const geistSans = Geist({

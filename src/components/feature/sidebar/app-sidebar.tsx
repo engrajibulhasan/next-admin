@@ -1,14 +1,18 @@
 'use client';
 
 import {
-  ArrowRightLeft,
   Binary,
+  Book,
   Boxes,
-  ChartBarIncreasing,
+  Building,
+  CheckIcon,
+  Cog,
+  Flag,
   Globe,
   Handshake,
+  House,
   LayoutGrid,
-  ShoppingBasketIcon,
+  List,
   Store,
   Users,
 } from 'lucide-react';
@@ -29,7 +33,7 @@ import { NavUser } from './nav-user';
 const data = {
   user: {
     name: 'Rajibul Hasan',
-    email: 'rajibul@fabign.com',
+    email: 'rajibul@yaana.com',
     avatar: '/avatars/shadcn.jpg',
   },
   teams: [
@@ -51,48 +55,86 @@ const data = {
   ],
   hotMenu: [
     {
-      name: 'Quick Sales',
-      url: '/sales',
-      icon: ShoppingBasketIcon,
+      name: 'Home',
+      url: '/dashboard',
+      icon: House,
     },
     {
-      name: 'Inventory Transfer',
-      url: 'inventory-transfer',
-      icon: ArrowRightLeft,
+      name: 'Case Type',
+      url: '/case',
+      icon: Book,
+    },
+    {
+      name: 'Service Providers',
+      url: '/case',
+      icon: Building,
+    },
+    {
+      name: 'Approve Service Provider',
+      url: '/case',
+      icon: CheckIcon,
+    },
+    {
+      name: 'Administration',
+      url: '/case',
+      icon: Flag,
+    },
+    {
+      name: 'Manage Legal Documents',
+      url: '/case',
+      icon: List,
     },
   ],
   navMain: [
     {
-      title: 'Shop',
+      title: 'Help',
       url: '#',
-      icon: Store,
+      icon: Book,
       items: [
         {
-          title: 'Shops',
+          title: 'Post System Message',
           url: '#',
         },
         {
-          title: 'Shop Users',
+          title: 'View Posted Messages',
+          url: '#',
+        },
+        {
+          title: 'Ticket For Service Provider',
           url: '#',
         },
       ],
     },
     {
-      title: 'Reports',
+      title: 'System Settings',
       url: '#',
-      icon: ChartBarIncreasing,
-      isActive: false,
+      icon: Cog,
       items: [
         {
-          title: 'Sales',
+          title: 'Manage Dictionaries',
           url: '#',
         },
         {
-          title: 'Inventory',
+          title: 'Manage Configuration Attributes',
           url: '#',
         },
         {
-          title: 'Pathao',
+          title: 'Reindex Data',
+          url: '#',
+        },
+      ],
+    },
+    {
+      title: 'Pricing',
+      url: '#',
+      icon: List,
+      items: [
+        {
+          title: 'Historical Records Pricing',
+          url: '#',
+        },
+        {
+          title: 'Servilence  Pricing',
           url: '#',
         },
       ],
@@ -204,9 +246,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         )}
       </SidebarHeader>
       <SidebarContent>
-        <NavProjects projects={data.hotMenu} title="Quick Menu" />
+        <NavProjects projects={data.hotMenu} title="" />
         <NavMain items={data.navMain} title="Categorised Reports" />
-        <NavMain items={data.settings} title="Settings" />
+        {/* <NavMain items={data.settings} title="Settings" /> */}
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
