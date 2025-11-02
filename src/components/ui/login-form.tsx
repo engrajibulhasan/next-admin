@@ -3,11 +3,9 @@ import { Button } from '@/components/ui';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { axiosInstance } from '@/configs/axios';
 import { cn } from '@/configs';
 import { useRouter } from 'next/navigation';
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { toast } from 'react-hot-toast';
 
 interface LoginFormData {
   email: string;
@@ -39,20 +37,21 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
     e.preventDefault();
     setIsLoading(true);
 
-    // Basic validation
-    if (!formData.email || !formData.password) {
-      toast.error('Please fill in all fields');
-      setIsLoading(false);
-      return;
-    }
+    // // Basic validation
+    // if (!formData.email || !formData.password) {
+    //   toast.error('Please fill in all fields');
+    //   setIsLoading(false);
+    //   return;
+    // }
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      toast.error('Please enter a valid email address');
-      setIsLoading(false);
-      return;
-    }
+    // // Email validation
+    // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // if (!emailRegex.test(formData.email)) {
+    //   toast.error('Please enter a valid email address');
+    //   setIsLoading(false);
+    //   return;
+    // }
+    router.push('/dashboard');
     // try {
     //   console.log("before network request");
 

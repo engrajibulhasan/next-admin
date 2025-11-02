@@ -1,11 +1,9 @@
 'use client';
 
-import { ChangeEvent, FormEvent, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { toast } from 'react-hot-toast';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 
 import {
   Button,
@@ -17,11 +15,11 @@ import {
   Input,
   Label,
 } from '@/components/ui';
-import { axiosInstance, cn } from '@/configs';
+import { cn } from '@/configs';
 import { apiEndPoints } from '@/constants';
-import { loginSchema } from '@/validations';
-import { LoginFormType } from '@/types';
 import { useLoginMutation } from '@/store/services/login';
+import { LoginFormType } from '@/types';
+import { loginSchema } from '@/validations';
 
 export const LoginPageContent = ({ className, ...props }: React.ComponentProps<'div'>) => {
   const router = useRouter();
@@ -59,15 +57,16 @@ export const LoginPageContent = ({ className, ...props }: React.ComponentProps<'
     // }
 
     // login without next js api route
-    try {
-      const res = await loginMutationHandler(data).unwrap();
-      toast.success(`${res.data?.msg || 'Login successful!'}`);
-      router.push('/dashboard');
-    } catch (err: any) {
-      toast.error(`${err?.message || 'Something went wrong, please try again!'}`);
-    } finally {
-      setIsLoading(false);
-    }
+    // try {
+    //   const res = await loginMutationHandler(data).unwrap();
+    //   toast.success(`${res.data?.msg || 'Login successful!'}`);
+    //   router.push('/dashboard');
+    // } catch (err: any) {
+    //   toast.error(`${err?.message || 'Something went wrong, please try again!'}`);
+    // } finally {
+    //   setIsLoading(false);
+    // }
+    router.push('/dashboard');
   };
 
   return (
