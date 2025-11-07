@@ -13,20 +13,12 @@ import {
   House,
   LayoutGrid,
   List,
-  Moon,
   Store,
-  Sun,
   Users,
 } from 'lucide-react';
 import * as React from 'react';
 
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui';
+import { ThemeSwitcher } from '@/components/theme-switcher';
 import {
   Sidebar,
   SidebarContent,
@@ -34,7 +26,7 @@ import {
   SidebarHeader,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { useTheme } from 'next-themes';
+import { useThemeConfig } from '@/hooks/use-theme-config';
 import { NavMain } from './nav-main';
 import { NavProjects } from './nav-projects';
 import { NavUser } from './nav-user';
@@ -242,7 +234,7 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { state, toggleSidebar } = useSidebar();
-  const { setTheme } = useTheme();
+  const { theme, setTheme, themes } = useThemeConfig();
   console.log('The state', state);
 
   return (
@@ -258,22 +250,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <LayoutGrid />
               <h1>Admin Dashboard</h1>
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon">
-                  <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                  <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-                  <span className="sr-only">Toggle theme</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setTheme('light')}>Light</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme('dark')}>Dark</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme('system')}>System</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme('blue')}>Blue</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme('sunset')}>Sunset</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <ThemeSwitcher />
           </>
         )}
       </SidebarHeader>

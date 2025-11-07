@@ -128,11 +128,11 @@ const chartConfig = {
     label: 'Visitors',
   },
   desktop: {
-    label: 'Desktop',
+    label: 'Created',
     color: 'var(--primary)',
   },
   mobile: {
-    label: 'Mobile',
+    label: 'Delivered',
     color: 'var(--primary)',
   },
 } satisfies ChartConfig;
@@ -162,12 +162,12 @@ export function ChartAreaInteractive() {
   });
 
   return (
-    <Card className="@container/card">
+    <Card className="@container/card h-full">
       <CardHeader>
-        <CardTitle>Analytical View</CardTitle>
+        <CardTitle>Case Creation and Delivery</CardTitle>
         <CardDescription>
-          <span className="hidden @[540px]/card:block">Total for the last 3 months</span>
-          <span className="@[540px]/card:hidden">Last 3 months</span>
+          {/* <span className="hidden @[540px]/card:block">Total for the last 3 months</span>
+          <span className="@[540px]/card:hidden">Last 3 months</span> */}
         </CardDescription>
         <CardAction>
           <ToggleGroup
@@ -204,7 +204,7 @@ export function ChartAreaInteractive() {
         </CardAction>
       </CardHeader>
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-        <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
+        <ChartContainer config={chartConfig} className="aspect-auto h-[350px] w-full">
           <AreaChart data={filteredData}>
             <defs>
               <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
