@@ -16,54 +16,48 @@ import {
   Label,
 } from '@/components/ui';
 import { cn } from '@/configs';
-import { apiEndPoints } from '@/constants';
-import { useLoginMutation } from '@/store/services/login';
-import { LoginFormType } from '@/types';
-import { loginSchema } from '@/validations';
+import { useAppDispatch } from '@/hooks';
+import { LoginFormType, loginSchema } from '@/validations';
 
 export const LoginPageContent = ({ className, ...props }: React.ComponentProps<'div'>) => {
   const router = useRouter();
-  const [loginMutationHandler, loginMutationStatus] = useLoginMutation();
+  const dispatch = useAppDispatch();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({ resolver: zodResolver(loginSchema) });
+  } = useForm<LoginFormType>({ resolver: zodResolver(loginSchema) });
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const loginHandler = async (data: LoginFormType) => {
     setIsLoading(true);
 
-    const options = {
-      url: apiEndPoints.apiRoute.auth.login.path,
-      method: apiEndPoints.apiRoute.auth.login.method,
-      headers: { 'Content-Type': 'application/json' },
-      data: JSON.stringify(data),
-    };
+    // const options = {
+    //   url: apiEndPoints.apiRoute.auth.login.path,
+    //   method: apiEndPoints.apiRoute.auth.login.method,
+    //   headers: { 'Content-Type': 'application/json' },
+    //   data: JSON.stringify(data),
+    // };
 
-    // login through next js api route
-    // const res = await axiosInstance(options);
-    // setIsLoading(false);
-
-    // if (res.data.type === 'ERROR') {
-    //   toast.error(
-    //     `${res.data.body.message || res.data.message || 'Something went wrong, please try again!'}`
-    //   );
-    // } else {
-    //   toast.success(`${res.data.body.message || res.data.message || 'Login successful!'}`);
-    //   router.push('/dashboard');
-    // }
-
-    // login without next js api route
     // try {
-    //   const res = await loginMutationHandler(data).unwrap();
-    //   toast.success(`${res.data?.msg || 'Login successful!'}`);
+    //   const res = await axiosInstance(options);
+
+    //   dispatch(
+    //     setToken({
+    //       accessToken: res.data.body.access_token,
+    //       refreshToken: res.data.body.refresh_token,
+    //     })
+    //   );
+
+    //   toast.success(`${res.data.body.msg || 'Login successful!'}`);
+    //   setIsLoading(false);
     //   router.push('/dashboard');
     // } catch (err: any) {
-    //   toast.error(`${err?.message || 'Something went wrong, please try again!'}`);
-    // } finally {
+    //   toast.error(
+    //     `${err.response.data.body.message || err.message || 'Something went wrong, please try again!'}`
+    //   );
     //   setIsLoading(false);
     // }
     router.push('/dashboard');

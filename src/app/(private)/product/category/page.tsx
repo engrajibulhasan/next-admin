@@ -1,5 +1,5 @@
 import { CategoryContent } from '@/components/feature';
 
-export default function Category() {
+export default function CategoryPage() {
   return <CategoryContent />;
 }

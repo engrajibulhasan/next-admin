@@ -4,7 +4,7 @@ This repo contains a Next.js app. The repository includes a multi-stage `Dockerf
 
 Quick commands (from repo root):
 
-1) Build and run with docker-compose (recommended):
+1. Build and run with docker-compose (recommended):
 
 ```sh
 docker compose up --build
@@ -12,16 +12,17 @@ docker compose up --build
 
 This builds the `app` image (Next build) and starts `nginx` on port 80. Open http://localhost.
 
-2) Build the app image only:
+2. Build the app image only:
 
 ```sh
-docker build -t fabign-admin-app:latest .
-docker run -p 3000:3000 fabign-admin-app:latest
+docker build -t yaana-admin-app:latest .
+docker run -p 3000:3000 yaana-admin-app:latest
 ```
 
 Then access the app directly on http://localhost:3000 (if you run the container alone).
 
 Notes and tips:
+
 - The Dockerfile uses `pnpm` for installs. It installs pnpm inside the container so you don't need it locally to build the image.
 - `nginx/default.conf` proxies requests from port 80 (host) to the `app` service on 3000.
 - If you have environment variables, add them to `docker-compose.yml` or use a `.env` file and map into the `app` service.

@@ -1,3 +1,5 @@
+import SubCategoryContent from '@/components/feature/sub-category/SubCategoryContent';
+
 export default function page() {
-  return <div>New Sub-Category Page</div>;
+  return <SubCategoryContent />;
 }

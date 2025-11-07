@@ -15,26 +15,30 @@ export const POST = async (request: NextRequest) => {
 
     const response = await axiosInstance(options);
 
-    if (response?.data && response?.data?.data?.access_token) {
+    if (response?.data?.data?.access_token) {
       const res = new Response(
         JSON.stringify({
           type: 'SUCCESS',
-          body: response.data.data || {},
-          status: response.status || '',
-          message: response.data.msg || '',
+          body: response.data || {},
         }),
         {
-          status: 200,
+          status: response.status || 200,
         }
       );
 
-      let maxAge = 0;
-      if (response.data.data.token_expires_at) {
+      let accessTokenMaxAge = 0;
+      let refreshTokenMaxAge = 0;
+
+      if (response.data.data.access_token_expires_at) {
         const now = new Date();
-        const expiresDate = new Date(response.data.data.token_expires_at);
-        maxAge = Math.floor((expiresDate.getTime() - now.getTime()) / 1000);
-      } else {
-        maxAge = 60 * 60 * 24 * 7;
+        const expiresDate = new Date(response.data.data.access_token_expires_at);
+        accessTokenMaxAge = Math.floor((expiresDate.getTime() - now.getTime()) / 1000);
+      }
+
+      if (response.data.data.refresh_token_expires_at) {
+        const now = new Date();
+        const expiresDate = new Date(response.data.data.refresh_token_expires_at);
+        refreshTokenMaxAge = Math.floor((expiresDate.getTime() - now.getTime()) / 1000);
       }
 
       res.headers.append(
@@ -42,7 +46,7 @@ export const POST = async (request: NextRequest) => {
         cookie.serialize('access_token', `${response.data.data.access_token}`, {
           httpOnly: true,
           secure: false,
-          maxAge,
+          maxAge: accessTokenMaxAge,
           sameSite: 'lax',
           path: '/',
         })
@@ -50,29 +54,35 @@ export const POST = async (request: NextRequest) => {
 
       res.headers.append(
         'Set-Cookie',
-        cookie.serialize(
-          'refresh_token',
-          `${response.data.data.refresh_token}`,
-          {
-            httpOnly: true,
-            secure: false,
-            maxAge: 60 * 60 * 24 * 30,
-            sameSite: 'lax',
-            path: '/',
-          }
-        )
+        cookie.serialize('refresh_token', `${response.data.data.refresh_token}`, {
+          httpOnly: true,
+          secure: false,
+          maxAge: refreshTokenMaxAge,
+          sameSite: 'lax',
+          path: '/',
+        })
       );
 
       return res;
     } else {
-      throw new Error('Token not found in response');
+      const error: any = new Error('Token not found.');
+      error.response = {
+        status: 401,
+        data: {
+          message: 'Token not found.',
+        },
+      };
+      throw error;
     }
   } catch (err: any) {
-    return NextResponse.json({
-      type: 'ERROR',
-      body: err?.response?.data || {},
-      status: err?.response?.status || '',
-      message: err?.message || 'Network Error',
-    });
+    return NextResponse.json(
+      {
+        type: 'ERROR',
+        body: err?.response?.data || {},
+      },
+      {
+        status: err?.response?.status || err?.status || 500,
+      }
+    );
   }
 };

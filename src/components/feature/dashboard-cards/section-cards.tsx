@@ -7,8 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ShoppingBasket, TrendingDown, TrendingUp, Users } from 'lucide-react';
-import Taka from '../../ui/taka';
+import { Check, Notebook, TrendingDown, TrendingUp, TrendingUpDown, Users } from 'lucide-react';
 
 export function SectionCards() {
   return (
@@ -16,10 +15,10 @@ export function SectionCards() {
       <Card className="@container/card">
         <CardHeader>
           <CardDescription className="flex items-center gap-1 ">
-            <ShoppingBasket size={22} /> Total Sale
+            <Notebook size={22} /> Total Cases
           </CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            ৳51,25000.00
+            2190
           </CardTitle>
           <CardAction>
             <Badge variant="outline">
@@ -30,75 +29,76 @@ export function SectionCards() {
         </CardHeader>
         <CardFooter className="flex-col items-start gap-1.5 text-sm">
           <div className="line-clamp-1 flex gap-2 font-medium">
-            Trending up this month <TrendingUp className="size-4" />
+            Icreasing Case Creation <TrendingUp className="size-4" />
           </div>
-          <div className="text-muted-foreground">E-commerce sale revenue 6 months</div>
+          <div className="text-muted-foreground">Users are actively creating cases</div>
         </CardFooter>
       </Card>
       <Card className="@container/card">
         <CardHeader>
           <CardDescription className="flex items-center gap-1 ">
-            <Users size={22} /> New Customers
+            <Users size={22} /> Agencies
           </CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            1,234
+            38
           </CardTitle>
           <CardAction>
-            <Badge variant="outline">
-              <TrendingUp className="size-4" />
-              -10%
+            <Badge variant="outline" className="border-yellow-500 text-yellow-600">
+              <TrendingUpDown className="size-4" />
+              0%
             </Badge>
           </CardAction>
         </CardHeader>
         <CardFooter className="flex-col items-start gap-1.5 text-sm">
           <div className="line-clamp-1 flex gap-2 font-medium">
-            Down 10% this period <TrendingDown className="size-4" />
+            Idle State
+            <TrendingUpDown className="size-4" />
           </div>
-          <div className="text-muted-foreground">Acquisition needs attention</div>
+          <div className="text-muted-foreground">No New agency </div>
         </CardFooter>
       </Card>
       <Card className="@container/card">
         <CardHeader>
           <CardDescription className="flex items-center gap-1 ">
-            <Users size={22} /> Active Accounts
+            <Users size={22} /> Active Users
           </CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            145678
-          </CardTitle>
-          <CardAction>
-            <Badge variant="outline">
-              <TrendingUp />
-              +12.5%
-            </Badge>
-          </CardAction>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Strong user retention <TrendingUp className="size-4" />
-          </div>
-          <div className="text-muted-foreground">Engagement exceed targets</div>
-        </CardFooter>
-      </Card>
-      <Card className="@container/card">
-        <CardHeader>
-          <CardDescription className="flex items-center gap-1 ">
-            <Taka size={22} /> Growth Rate
-          </CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            4.5%
+            4096
           </CardTitle>
           <CardAction>
             <Badge variant="outline">
               <TrendingUp />
-              +4.5%
+              +2.5%
             </Badge>
           </CardAction>
         </CardHeader>
         <CardFooter className="flex-col items-start gap-1.5 text-sm">
           <div className="line-clamp-1 flex gap-2 font-medium">
-            Steady performance increase <TrendingUp className="size-4" />
+            User adding in RMS <TrendingUp className="size-4" />
           </div>
-          <div className="text-muted-foreground">Meets growth projections</div>
+          <div className="text-muted-foreground">New users created in this month</div>
+        </CardFooter>
+      </Card>
+      <Card className="@container/card">
+        <CardHeader>
+          <CardDescription className="flex items-center gap-1 ">
+            <Check size={22} /> Request resolved
+          </CardDescription>
+          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+            1450
+          </CardTitle>
+          <CardAction>
+            <Badge variant="outline" className="border-red-500 text-red-600">
+              <TrendingDown className="text-red-500" />
+              -24.5%
+            </Badge>
+          </CardAction>
+        </CardHeader>
+        <CardFooter className="flex-col items-start gap-1.5 text-sm">
+          <div className="line-clamp-1 flex gap-2 font-medium">
+            Resolve is slowing down <TrendingDown className="size-4" />
+          </div>
+          <div className="text-muted-foreground">Significantly reduced the case resolvation</div>
         </CardFooter>
       </Card>
     </div>

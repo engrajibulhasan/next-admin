@@ -1,69 +1,62 @@
 'use client';
 
-import axios from 'axios';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { FC } from 'react';
 
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { AgGrid } from '../../shared';
 import { columns } from './CategoryTableDef';
+import { useGetCategoriesQuery } from '@/store/services/category';
+import { AgGridTableSkeleton } from '@/components/skeleton';
+import { CategoryType } from '@/types';
+import { Badge, Button, Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui';
 
-interface Post {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-  imageUrl?: string;
-}
+type Props = {
+  onViewOpenHandler: (data: any) => void;
+  onViewCloseHandler: () => void;
+  onEditOpenHandler: (data: any) => void;
+  onDeleteOpenHandler: (data: any) => void;
+  isViewModalOpen: boolean;
+  isGetCategoryLoading: boolean;
+  isGetCategoryError: boolean;
+  isGetCategorySuccess: boolean;
+  getCategoryData: CategoryType | undefined;
+};
 
-export const CategoryBody = () => {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+export const CategoryBody: FC<Props> = ({
+  onViewOpenHandler,
+  onViewCloseHandler,
+  onEditOpenHandler,
+  onDeleteOpenHandler,
+  isViewModalOpen,
+  getCategoryData,
+  isGetCategoryLoading,
+  isGetCategoryError,
+  isGetCategorySuccess,
+}) => {
+  const res = useGetCategoriesQuery();
+  const { isLoading, isError, isSuccess, error, data } = res;
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await axios.get<Post[]>('https://jsonplaceholder.typicode.com/posts');
+  if (isLoading) return <AgGridTableSkeleton columns={9} />;
 
-        setPosts(response.data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPosts();
-  }, []);
-
-  if (loading)
-    return (
-      <div className="p-4 flex justify-center items-center h-64">
-        <div className="text-lg">Loading posts...</div>
-      </div>
-    );
-
-  if (error)
+  if (!isLoading && isError)
     return (
       <div className="p-4">
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-          Error loading data: {error}
+          `${'Something went wrong'}. No data found.
         </div>
       </div>
     );
 
   return (
     <div>
-      <AgGrid<Post>
+      <AgGrid<CategoryType>
         gridId="posts-grid"
-        columnDefs={columns}
-        rowData={posts}
+        columnDefs={columns({
+          onViewOpenHandler,
+          onEditOpenHandler,
+          onDeleteOpenHandler,
+        })}
+        rowData={data?.data || []}
         height="700px"
         pagination={true}
         gridOptions={{
@@ -78,42 +71,55 @@ export const CategoryBody = () => {
         pageSize={5}
       />
 
-      {isModalOpen && (
-        <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogContent className="sm:max-w-[400px]">
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                {selectedPost?.title && selectedPost.title.substring(0, 20)}
-                <Badge variant="default">Active</Badge>
-              </DialogTitle>
-            </DialogHeader>
+      <Dialog open={isViewModalOpen} onOpenChange={onViewCloseHandler}>
+        <DialogContent className="sm:max-w-[400px]">
+          {isGetCategoryLoading && 'Loading...'}
+          {!isGetCategoryLoading && isGetCategoryError && 'Something went wrong!'}
 
-            {selectedPost && (
-              <div className="space-y-4">
-                <div className="flex flex-col gap-4">
-                  <Image
-                    src="https://i.ibb.co.com/XfRQ1Sxs/panjabi.webp"
-                    alt="Panjabi"
-                    width={260}
-                    height={160}
-                    className="rounded"
-                  />
-                  <div>
-                    <h3 className="font-semibold">Detail</h3>
-                    <p className="text-sm">{selectedPost.body}</p>
+          {!isGetCategoryLoading &&
+            !isGetCategoryError &&
+            isGetCategorySuccess &&
+            getCategoryData && (
+              <>
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    {getCategoryData?.category_name &&
+                      getCategoryData.category_name.substring(0, 20)}
+                    <Badge variant="default">Active</Badge>
+                  </DialogTitle>
+                </DialogHeader>
+
+                <div className="space-y-4">
+                  <div className="flex flex-col gap-4">
+                    <Image
+                      src={`${getCategoryData?.image}`}
+                      alt="Panjabi"
+                      width={260}
+                      height={160}
+                      className="rounded"
+                      unoptimized
+                    />
+                    <div>
+                      <h3 className="font-semibold">Detail</h3>
+                      <p className="text-sm">{getCategoryData?.description}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-4">
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        onViewCloseHandler();
+                      }}
+                    >
+                      Close
+                    </Button>
                   </div>
                 </div>
-
-                <div className="flex justify-end gap-2 pt-4">
-                  <Button variant="outline" onClick={() => setIsModalOpen(false)}>
-                    Close
-                  </Button>
-                </div>
-              </div>
+              </>
             )}
-          </DialogContent>
-        </Dialog>
-      )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

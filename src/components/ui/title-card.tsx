@@ -1,7 +1,7 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
-import { TitleCardActionType } from '@/types/common/TitleCardActionType';
+import { TitleCardActionType } from '@/types/commonTypes/TitleCardActionType';
 import { LucideIcon } from 'lucide-react';
 
 interface TitleCardProps {

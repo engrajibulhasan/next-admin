@@ -1,9 +1,9 @@
 import { apiEndPoints } from '@/constants';
-import { baseQueryWithErrorHandler } from '@/store/services/customBaseQuery';
+import { customBaseQuery } from '@/store/services/baseQuery';
 
 export const rtkQuery = {
   reducerPath: 'apiService',
-  baseQuery: baseQueryWithErrorHandler,
+  baseQuery: customBaseQuery,
   tagTypes: [...Object.values(apiEndPoints.private).map((v) => v.tag), 'auth'],
   endpoints: () => ({}),
   keepUnusedDataFor: 0,

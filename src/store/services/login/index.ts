@@ -8,7 +8,7 @@ export interface Category {
 
 export const authApi = apiService.injectEndpoints({
   endpoints: (builder) => ({
-    login: createMutation<any>(
+    login: createMutation<any, any>(
       builder,
       apiEndPoints.public.auth.login.path,
       apiEndPoints.public.auth.login.method,

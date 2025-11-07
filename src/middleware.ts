@@ -4,13 +4,14 @@ import { NextResponse } from 'next/server';
 
 export async function middleware(request: NextRequest) {
   // const accessToken = request.cookies.get('access_token');
+  // const refreshToken = request.cookies.get('refresh_token');
 
   // if (request.nextUrl.pathname === '/') {
-  //   if (accessToken) {
+  //   if (accessToken || refreshToken) {
   //     return NextResponse.redirect(new URL('/dashboard', request.url));
   //   }
   // } else {
-  //   if (!accessToken) {
+  //   if (!accessToken && !refreshToken) {
   //     return NextResponse.redirect(new URL('/', request.url));
   //   }
   // }

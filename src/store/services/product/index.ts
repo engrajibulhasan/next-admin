@@ -23,15 +23,30 @@ export const productsApi = apiService.injectEndpoints({
       apiEndPoints.private.products.fetchAll.method,
       apiEndPoints.private.products.tag
     ),
-    getProduct: fetchByIdQuery<any>(builder, '/posts', 'Products'),
-    createProduct: createMutation<any>(
+    getProduct: fetchByIdQuery<any>(
+      builder,
+      apiEndPoints.private.products.fetchById.path,
+      apiEndPoints.private.products.fetchById.method,
+      apiEndPoints.private.products.tag
+    ),
+    createProduct: createMutation<any, any>(
       builder,
       apiEndPoints.private.products.create.path,
       apiEndPoints.private.products.create.method,
       apiEndPoints.private.products.tag
     ),
-    updateProduct: updateMutation<any>(builder, '/posts', 'Products'),
-    deleteProduct: deleteMutation<any>(builder, '/posts', 'Products'),
+    updateProduct: updateMutation<any, any>(
+      builder,
+      apiEndPoints.private.products.update.path,
+      apiEndPoints.private.products.update.method,
+      apiEndPoints.private.products.tag
+    ),
+    deleteProduct: deleteMutation<any>(
+      builder,
+      apiEndPoints.private.products.delete.path,
+      apiEndPoints.private.products.delete.method,
+      apiEndPoints.private.products.tag
+    ),
   }),
 });
 

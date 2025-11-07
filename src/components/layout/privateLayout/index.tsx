@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
-import { SidebarInset, SidebarProvider } from '@/components/ui';
 import { AppSidebar } from '@/components/feature/sidebar/app-sidebar';
+import { SidebarInset, SidebarProvider } from '@/components/ui';
+import { ReactNode } from 'react';
 import { LayoutHeader } from './header';
 
 export const PrivateLayoutContent = ({
@@ -10,7 +10,7 @@ export const PrivateLayoutContent = ({
 }>) => {
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <AppSidebar className="bg-gray-500" />
       <SidebarInset>
         <LayoutHeader />
         {children}

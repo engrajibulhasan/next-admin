@@ -128,11 +128,11 @@ const chartConfig = {
     label: 'Visitors',
   },
   desktop: {
-    label: 'Line One',
+    label: 'Desktop',
     color: 'var(--primary)',
   },
   mobile: {
-    label: 'Line Two',
+    label: 'Mobile',
     color: 'var(--primary)',
   },
 } satisfies ChartConfig;
@@ -164,10 +164,10 @@ export function ChartAreaInteractive() {
   return (
     <Card className="@container/card">
       <CardHeader>
-        <CardTitle>Analytical Chart</CardTitle>
+        <CardTitle>Analytical View</CardTitle>
         <CardDescription>
-          <span className="hidden @[540px]/card:block">Dynamic Change Layout</span>
-          <span className="@[540px]/card:hidden">Dynamic Change Layout</span>
+          <span className="hidden @[540px]/card:block">Total for the last 3 months</span>
+          <span className="@[540px]/card:hidden">Last 3 months</span>
         </CardDescription>
         <CardAction>
           <ToggleGroup
