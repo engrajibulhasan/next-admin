@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: 'export', // Enable static exports
   images: {
     remotePatterns: [
       {
@@ -15,11 +15,13 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+    unoptimized: true, // Required for static export with remote images
   },
   eslint: {
-    // ✅ Allow production builds to succeed even if ESLint errors exist
     ignoreDuringBuilds: true,
   },
+  // Disable Turbopack features that aren't compatible
+  // The build will use webpack instead
 };
 
 export default nextConfig;

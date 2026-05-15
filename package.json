@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "prod": "NODE_ENV=production pnpm build && NODE_ENV=production pnpm start",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
+    "static": "next build && next export",
     "lint": "eslint",
     "format": "prettier --write .",
     "check-format": "prettier --check ."
